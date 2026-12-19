@@ -1,0 +1,35 @@
+library> | | | | | | | | | | | | | | [Function: summarize]
+library> 
+library> === BENCHMARK: ДО ІНДЕКСІВ (COLLSCAN) ===
+
+library> Колекція: library.books_benchmark (50000 документів)
+
+
+library> 
+library> | | | [Q1: author='Іван Франко' AND publication_year >= 1950]
+  winningStage: COLLSCAN (inputStage: -, index: -)
+  executionTimeMillis: 31 ms
+  totalDocsExamined: 50000
+  totalKeysExamined: 0
+  nReturned: 1665
+
+
+library> 
+library> | | | [Q2: available=true AND pages >= 500 ORDER BY pages DESC LIMIT 20]
+  winningStage: SORT (inputStage: COLLSCAN, index: -)
+  executionTimeMillis: 46 ms
+  totalDocsExamined: 50000
+  totalKeysExamined: 0
+  nReturned: 20
+
+
+library> 
+library> | | | [Q3: title='Книга №42424']
+  winningStage: COLLSCAN (inputStage: -, index: -)
+  executionTimeMillis: 32 ms
+  totalDocsExamined: 50000
+  totalKeysExamined: 0
+  nReturned: 1
+
+
+library> 

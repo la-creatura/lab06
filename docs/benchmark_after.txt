@@ -1,0 +1,35 @@
+library> | | | | | | | | | | | | | | [Function: summarize]
+library> 
+library> === BENCHMARK: ПІСЛЯ ІНДЕКСІВ (IXSCAN) ===
+
+library> Колекція: library.books_benchmark (50000 документів)
+
+
+library> 
+library> | | | [Q1: author='Іван Франко' AND publication_year >= 1950]
+  winningStage: FETCH (inputStage: IXSCAN, index: idx_bench_author_year)
+  executionTimeMillis: 6 ms
+  totalDocsExamined: 1665
+  totalKeysExamined: 1665
+  nReturned: 1665
+
+
+library> 
+library> | | | [Q2: available=true AND pages >= 500 ORDER BY pages DESC LIMIT 20]
+  winningStage: LIMIT (inputStage: FETCH, index: idx_bench_available_pages)
+  executionTimeMillis: 1 ms
+  totalDocsExamined: 20
+  totalKeysExamined: 20
+  nReturned: 20
+
+
+library> 
+library> | | | [Q3: title='Книга №42424']
+  winningStage: FETCH (inputStage: IXSCAN, index: idx_bench_title)
+  executionTimeMillis: 2 ms
+  totalDocsExamined: 1
+  totalKeysExamined: 1
+  nReturned: 1
+
+
+library> 
